@@ -1,0 +1,488 @@
+program 1 create a flutter application ,hello world test
+
+import 'dart:html';
+import 'package:flutter/material.dart';
+void main() {
+  runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text("Text Widget Example"),
+        ),
+        body: const Center(
+          child: Text(
+            "Hello world! This is a text widget.",
+            style: TextStyle(
+              fontSize: 35,
+              color: Colors.purple,
+              fontWeight: FontWeight.w700,
+              fontStyle: FontStyle.italic,
+              letterSpacing: 8,
+              wordSpacing: 20,
+              backgroundColor: Colors.yellow,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+program 2 create a flutter with banner widget
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Flutter Banner Demo',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Banner Widget Example'),
+        ),
+        body: Center(
+          child: Banner(
+            message: "SALE",
+            location: BannerLocation.topEnd,
+            color: Colors.red,
+            child: Container(
+              margin: const EdgeInsets.all(10.0),
+              color: Colors.yellow,
+              height: 100,
+              width: 200,
+              child: const Center(
+                child: Text("product details here"),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+
+program 3 create a new flutter project to demonstrate list view & image widgets in flutter
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text("Network and Flutter Images in LISTVIEW"),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(10),
+          children: [
+            // First ListTile
+            ListTile(
+              title: const Text("Network Image"),
+              subtitle: const Text("Computer Image"),
+              leading: const CircleAvatar(
+                radius: 30,
+                backgroundImage: NetworkImage(
+                  "https://tse2.mm.bing.net/th/id/OIP.U6xKb0hfXSgLQEFnyzJAJgHaFc?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+                ),
+              ),
+              trailing: const CircleAvatar(
+                radius: 25,
+                backgroundImage: NetworkImage(
+                  "https://tse3.mm.bing.net/th/id/OIP.7vLviTlCaokIx1m5VI939QHaEK?o=7&cb=ucfimg2&rm=3&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            // Second ListTile
+            ListTile(
+              title: const Text("Flutter"),
+              subtitle: const Text("Flutter Image"),
+              leading: const CircleAvatar(
+                radius: 30,
+                backgroundImage: NetworkImage(
+                  "https://images.nightcafe.studio/jobs/nLCN5lqM0DijD8rdWuBE/nLCN5lqM0DijD8rdWuBE_2x.jpg?tr=w-1600,c-at_max",
+                ),
+              ),
+              trailing: Image.network(
+                "https://tse2.mm.bing.net/th/id/OIP.cZ7ifu2mTA25KUXPa_Tv_gHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+                width: 80,
+                height: 80,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+
+program 4 create an application  that display as with an action
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      home: const HomePage(),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  String message = "This is a simple Flutter app displaying an appbar with action icons and a small paragraph as the main content";
+
+  void _onSearch() {
+    setState(() {
+      message = "Searching....";
+    });
+  }
+
+  void _onSend() {
+    setState(() {
+      message = "Message sent!";
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("My App"),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.search),
+            onPressed: _onSearch,
+          ),
+          IconButton(
+            icon: const Icon(Icons.send),
+            onPressed: _onSend,
+          ),
+        ],
+      ),
+      body: Center(
+        child: Text(
+          message,
+          style: const TextStyle(fontSize: 18),
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
+  }
+}
+
+
+program 5 create an application  to welcome user
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Welcome App',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const WelcomeScreen(),
+    );
+  }
+}
+
+// Fixed: Changed to StatelessWidget for simplicity,
+// or you can split it into a State class.
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Welcome'),
+      ),
+      body: const Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Icon(
+              Icons.waving_hand,
+              size: 50.0,
+              color: Colors.blue,
+            ),
+            SizedBox(height: 20.0), // Added missing comma
+            Text(
+              'Welcome User!',
+              style: TextStyle(
+                fontSize: 24.0,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: 10.0),
+            Text(
+              'We are glad to have you here.',
+              style: TextStyle(fontSize: 16.0),
+            ),
+          ],
+        ),
+      ),
+    ); // Added missing semicolon
+  }
+
+
+program 7 create a program to detect & respond to user actions and smilines
+
+import 'package:flutter/material.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      home: SmileyApp(),
+      debugShowCheckedModeBanner: false,
+    );
+  }
+}
+
+class SmileyApp extends StatefulWidget {
+  const SmileyApp({super.key});
+
+  @override
+  State<SmileyApp> createState() => _SmileyAppState();
+}
+
+class _SmileyAppState extends State<SmileyApp> {
+  String s = '😀';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Smiles')),
+      body: Center(   // ✅ Center widget ensures horizontal + vertical centering
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center, // ✅ horizontal centering
+          children: [
+            Text(
+              s,
+              style: const TextStyle(fontSize: 80),
+            ),
+            const SizedBox(height: 20), // spacing between emoji and buttons
+            ElevatedButton(
+              onPressed: () => setState(() => s = '😀'),
+              child: const Text('Happy'),
+            ),
+            ElevatedButton(
+              onPressed: () => setState(() => s = '🙁'),
+              child: const Text('Sad'),
+            ),
+            ElevatedButton(
+              onPressed: () => setState(() => s = '😤'),
+              child: const Text('Angry'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+program 5 another method
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  // This widget is the root of your application.
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Welcome App',
+      theme: ThemeData(
+        primarySwatch: Colors.blue,
+      ),
+      home: const WelcomeScreen(),
+    );
+  }
+}
+
+// Fixed: Changed to StatelessWidget for simplicity,
+// or you can split it into a State class.
+class WelcomeScreen extends StatelessWidget {
+  const WelcomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Welcome'),
+      ),
+      body: const Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Icon(
+              Icons.waving_hand,
+              size: 50.0,
+              color: Colors.blue,
+            ),
+            SizedBox(height: 20.0), // Added missing comma
+            Text(
+              'Welcome User!',
+              style: TextStyle(
+                fontSize: 24.0,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            SizedBox(height: 10.0),
+            Text(
+              'We are glad to have you here.',
+              style: TextStyle(fontSize: 16.0),
+            ),
+          ],
+        ),
+      ),
+    ); // Added missing semicolon
+  }
+}
+
+Card widget program
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Card Demo',
+      home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Using Card Widget'),
+        ),
+        body: Center(
+          child: Card(
+            elevation: 4.0,
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: const <Widget>[
+                  Text(
+                    'Hello World',
+                    style: TextStyle(
+                      fontSize: 20, 
+                      fontWeight: FontWeight.bold
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text('This is a simple card'),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+ 
+Row program
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    const MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: <Widget>[
+              Text('Hello World!'),
+              Text('Welcome to Flutter'),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+Column program
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    const MaterialApp(
+      home: Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Text('Hello, World!'),
+              Text('Welcome to Flutter'),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}
